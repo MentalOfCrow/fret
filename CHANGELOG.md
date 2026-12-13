@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+* **cli:** show `1 parcel` and preserve uppercase parcel numbers in duplicate notices from `fret add`.
+
 # 1.0.0 (2026-11-30)
 
 * feat!: finish the 1.0 core in English with dock hours and consignments ([043ec9b](https://github.com/SOKTeam/fret/commit/043ec9b794ce30cd0258cb3ae89bfc8b36ed51be))

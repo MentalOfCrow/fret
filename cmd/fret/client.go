@@ -117,11 +117,12 @@ func cmdAdd(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 		return 1
 	}
 
-	fmt.Fprintf(stdout, "Shipment \"%s\": %d parcels\n", shipmentName(pkg), len(pkg.Files))
+	fmt.Fprintf(stdout, "Shipment \"%s\": %s\n", shipmentName(pkg), parcelCount(len(pkg.Files)))
 	for _, f := range pkg.Files {
 		note := "at the dock"
 		if f.Status == core.StatusDuplicate {
-			note = strings.ToLower(f.Error)
+			_, size := utf8.DecodeRuneInString(f.Error)
+			note = strings.ToLower(f.Error[:size]) + f.Error[size:]
 		}
 		fmt.Fprintf(stdout, "  %s  %s  (%s)\n", f.Number, f.Name, note)
 	}
@@ -240,5 +241,12 @@ func shipmentName(p queue.PackageView) string {
 	if p.Name != "" {
 		return p.Name
 	}
-	return fmt.Sprintf("Shipment of %d parcels", len(p.Files))
+	return "Shipment of " + parcelCount(len(p.Files))
+}
+
+func parcelCount(n int) string {
+	if n == 1 {
+		return "1 parcel"
+	}
+	return fmt.Sprintf("%d parcels", n)
 }

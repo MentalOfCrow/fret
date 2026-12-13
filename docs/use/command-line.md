@@ -31,6 +31,9 @@ Shipment "Shipment of 2 parcels": 2 parcels
   FR-0013  debian.iso  (at the dock)
 ```
 
+For a single link, the count reads `1 parcel`. If the link is already at the dock,
+the note shows the original parcel number, for example `(already at the dock as FR-0007)`.
+
 With options, before the links:
 
 ```sh
