@@ -51,4 +51,10 @@ template asks for a **Summary** and a **Testing** list). Commit messages follow
 [docs/contribute/development.md](docs/contribute/development.md#commits), and every pull request is
 checked against them.
 
+## How the project is run
+
+Who reviews and merges, how a version is planned and how to become a member of the organisation:
+[GOVERNANCE.md](https://github.com/opalehq/.github/blob/main/GOVERNANCE.md). Everyone follows the
+[Code of Conduct](https://github.com/opalehq/.github/blob/main/CODE_OF_CONDUCT.md).
+
 By contributing, you agree that your code is published under the AGPL-3.0 license.

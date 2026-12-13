@@ -130,3 +130,9 @@ write what users get.
 - **`main`** only moves to release: merging `develop` into it publishes a version when its commits call
   for one. See [Releasing](releasing.md).
 - One pull request covers one topic; its description follows the template (**Summary**, **Testing**).
+- A pull request is merged with a merge commit (squash and rebase are off) when its checks pass
+  and a member other than its author has reviewed it; while the maintainer is the only member, the
+  maintainer reviews and merges alone. See the
+  [governance of Opale](https://github.com/opalehq/.github/blob/main/GOVERNANCE.md).
+- Dependabot opens a pull request each month to update the GitHub Actions of the workflows
+  (`.github/dependabot.yml`). Its commits are not checked by commitlint.
