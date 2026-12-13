@@ -134,7 +134,7 @@ jobs:
       - id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ghcr.io/sokteam/fret
+          images: ghcr.io/opalehq/fret
           tags: |
             type=semver,pattern={{version}},value=v${{ needs.release.outputs.version }}
             type=semver,pattern={{major}}.{{minor}},value=v${{ needs.release.outputs.version }}
@@ -169,9 +169,23 @@ jobs:
       - name: Add the Docker image to the notes
         run: |
           gh release view "$TAG" --repo "$REPO" --json body --jq .body > notes.md
-          printf '\n---\nDocker image: `ghcr.io/sokteam/fret:%s` (linux/amd64, linux/arm64).\n' "$VERSION" >> notes.md
+          printf '\n---\nDocker image: `ghcr.io/opalehq/fret:%s` (linux/amd64, linux/arm64).\n' "$VERSION" >> notes.md
           gh release edit "$TAG" --repo "$REPO" --notes-file notes.md
       - name: Publish the draft release
         run: gh release edit "$TAG" --repo "$REPO" --draft=false --latest
       - name: Rebuild the documentation
         run: gh workflow run docs.yml --ref main --repo "$REPO"
+      - name: Update the journal of the Opale website
+        # opalehq.dev lists the releases of the family, read from GitHub when it is built: its Vercel
+        # deploy hook rebuilds it with this version. A failure here never holds the release back.
+        if: ${{ !cancelled() }}
+        env:
+          OPALE_SITE_DEPLOY_HOOK: ${{ secrets.OPALE_SITE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$OPALE_SITE_DEPLOY_HOOK" ]; then
+            echo "OPALE_SITE_DEPLOY_HOOK is not set: the Opale website is not rebuilt."
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST "$OPALE_SITE_DEPLOY_HOOK" > /dev/null &&
+            echo "Opale website rebuild requested." ||
+            echo "::warning::Could not call the deploy hook of the Opale website."

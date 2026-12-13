@@ -8,7 +8,7 @@ Thanks for your interest! Issues and pull requests are welcome.
   (`FRET_LOG_LEVEL=debug`). Remove your API keys and private links.
 - **A new feature**: open an issue first to discuss it, especially if it touches the dock, storage or
   the API.
-- **A file hoster or a debrid service**: follow [Writing a plugin](https://sokteam.github.io/fret/contribute/plugins)
+- **A file hoster or a debrid service**: follow [Writing a plugin](https://opalehq.github.io/fret/contribute/plugins)
   ([source](docs/contribute/plugins.md)).
 - **A security flaw**: never in a public issue, see [SECURITY.md](SECURITY.md).
 
@@ -23,7 +23,7 @@ make dev-web   # terminal 2: http://localhost:5173
 ```
 
 The full guide, with every `make` target and the layout of the repository, is
-[Development](https://sokteam.github.io/fret/contribute/development) in the documentation.
+[Development](https://opalehq.github.io/fret/contribute/development) in the documentation.
 
 ## Project rules
 
@@ -50,5 +50,11 @@ template asks for a **Summary** and a **Testing** list). Commit messages follow
 (`feat(carriers): …`, `fix(queue): …`, `docs: …`): the list and the rules are in
 [docs/contribute/development.md](docs/contribute/development.md#commits), and every pull request is
 checked against them.
+
+## How the project is run
+
+Who reviews and merges, how a version is planned and how to become a member of the organisation:
+[GOVERNANCE.md](https://github.com/opalehq/.github/blob/main/GOVERNANCE.md). Everyone follows the
+[Code of Conduct](https://github.com/opalehq/.github/blob/main/CODE_OF_CONDUCT.md).
 
 By contributing, you agree that your code is published under the AGPL-3.0 license.

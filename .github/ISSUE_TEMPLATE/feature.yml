@@ -1,6 +1,7 @@
 name: Idea
 description: Suggest a new feature or a new hoster
-labels: [enhancement]
+type: Feature
+labels: [needs triage]
 body:
   - type: textarea
     id: need
